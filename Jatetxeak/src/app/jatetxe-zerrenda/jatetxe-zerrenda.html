@@ -1,8 +1,8 @@
 <input type="text" placeholder="Adib.: getxo">
 <select [ngModel]="aukeratutakoLurraldea()" (ngModelChange)="lurraldeaAldatu($event)">  <!-- ngModel balioak .ts-ra pasatzeko eta haiekin lan egiteko. Aldaketa bat ikusten duen momentuan aplikatzen du -->
-    <option [value]="">Lurralde Guztiak</option>
+    <option [ngValue]="''">Lurralde Guztiak</option>
     @for (lurralde of lurraldeak(); track lurralde){ <!-- Lurralde guztiak aukera bat bezala jartzen dira iragazkiak aplikatzeko -->
-        <option [value]="lurralde">{{lurralde}}</option>  <!-- Bakoitzari bere lurraldearen izena aplikatzen zaio balio bezala -->
+        <option [ngValue]="lurralde">{{lurralde}}</option>  <!-- Bakoitzari bere lurraldearen izena aplikatzen zaio balio bezala -->
     }
 </select>
 

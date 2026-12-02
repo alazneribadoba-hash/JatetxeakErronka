@@ -15,20 +15,21 @@ export class JatetxeZerrenda {
 
   service = inject(JatetxeakService)
 
-  lurraldeak = computed(() => {
-    const lurraldeak = this.jatetxeakOriginSignal().map(item => item.territory.toLowerCase()); // jatetxeakOriginSignal-en objektu guztien territory atributua lurraldeak signalean sartzen dituen map
-    return [...new Set(lurraldeak)]; // Lurralde errepikatuak kentzen dira new Set-rekin
-  });
-  
-  aukeratutakoLurraldea = signal<string>("");
+ lurraldeak = computed(() => {
+  const lurraldeak = this.jatetxeakOriginSignal().map(item => item.territory.toLowerCase().trim()).filter(lurralde => lurralde !== '');
+  return [...new Set(lurraldeak)];
+});
+
+  aukeratutakoLurraldea = signal<string>('');
 
   jatetxeakFiltratuak = computed(() => {
-    const lurraldea = this.aukeratutakoLurraldea(); // Filtroa aplikatzen da lurralde bat aukeratu bada
-    if (this.aukeratutakoLurraldea() === ""){
-      return this.jatetxeakOriginSignal()
-    }else{
-      return this.jatetxeakOriginSignal().filter( // Signal berria bueltatzen du
-        item => item.territory.toLowerCase() === lurraldea
+    const lurraldea = this.aukeratutakoLurraldea();
+
+    if (lurraldea === "") {
+      return this.jatetxeakOriginSignal();
+    } else {
+      return this.jatetxeakOriginSignal().filter(
+        item => item.territory.toLowerCase() === lurraldea.toLowerCase()
       );
     }
   });
