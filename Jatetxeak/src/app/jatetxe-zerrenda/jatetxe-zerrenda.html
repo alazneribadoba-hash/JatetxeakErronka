@@ -1,0 +1,19 @@
+<table>
+    <thead>
+        <tr>
+            <th>Izena</th>
+            <th>Herria</th>
+            <th>Lurraldea</th>
+            <th>Mota</th>
+        </tr>
+    </thead>
+    @for (item of jatetxeakOrigin(); track item.id){
+        <tr>
+            <td>{{item.documentName}}</td>
+            <td>{{item.locality}}</td>
+            <td>{{item.territory}}</td>
+            <td>{{item.restorationType}}</td>
+            <td><button (click)="idLortu(item.id)">Xehetasunak</button></td>
+        </tr>
+    }
+</table>
