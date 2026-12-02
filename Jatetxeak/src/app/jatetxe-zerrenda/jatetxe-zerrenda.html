@@ -1,8 +1,8 @@
 <input type="text" placeholder="Adib.: getxo">
 <select>
     <option [value]="">Lurralde Guztiak</option>
-    @for (lurralde of lurraldeak; track lurralde){
-        <option [value]="lurralde">{{lurralde}}</option>
+    @for (lurralde of lurraldeak; track lurralde){ <!-- Lurralde guztiak aukera bat bezala jartzen dira iragazkiak aplikatzeko -->
+        <option [value]="lurralde">{{lurralde}}</option>  <!-- Bakoitzari bere lurraldearen izena aplikatzen zaio balio bezala -->
     }
 </select>
 

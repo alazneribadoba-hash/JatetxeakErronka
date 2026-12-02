@@ -14,7 +14,7 @@ export class JatetxeZerrenda {
 
   service = inject(JatetxeakService)
 
-  lurraldeak = this.lurraldeakLortu()
+  lurraldeak = this.lurraldeakLortu() // Lurralde guztien arraya errepikatu gabe
 
   // Jatetxeen kopurua 
   jatetxeKop = computed(() => this.jatetxeakOriginSignal().length);
