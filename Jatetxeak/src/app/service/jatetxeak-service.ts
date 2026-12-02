@@ -6,6 +6,7 @@ import { Jatetxea } from '../model/jatetxea';
 @Injectable({
   providedIn: 'root' 
 })
+
 export class JatetxeakService {
     private http = inject(HttpClient)
 
