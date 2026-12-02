@@ -1,4 +1,7 @@
-<input type="text">
+<input type="text" placeholder="Adib.: getxo">
+<select>
+    <option></option>
+</select>
 
 <p>Jatetxe kopurua: {{jatetxeKop()}}</p>
 <table>
@@ -16,7 +19,7 @@
             <td>{{item.municipality}}</td>
             <td>{{item.territory}}</td>
             <td>{{item.restorationType}}</td>
-            <td><button (click)="idLortu(item.id)">Xehetasunak</button></td>
+            <td><button [routerLink]="['/xehetasunak', item.id]">Xehetasunak</button></td>
         </tr>
     }
 </table>

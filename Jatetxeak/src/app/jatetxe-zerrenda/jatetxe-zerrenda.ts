@@ -14,6 +14,8 @@ export class JatetxeZerrenda {
 
   service = inject(JatetxeakService)
 
+  
+
   // Jatetxeen kopurua 
   jatetxeKop = computed(() => this.jatetxeakOriginSignal().length);
 
@@ -34,18 +36,21 @@ export class JatetxeZerrenda {
       }
     });
   }
+  ngOnInit(): void {
+    this.informazioaLortu()
 
-    ngOnInit(): void {
-      this.informazioaLortu()
   }
-
-
-
-
-
-
 
   idLortu(id: string) {
     this.service.bat(id)
+    
   }
+  
+  herriakLortu(){
+    let herriak= signal<string[]>([])
+    for(let jatetxe of this.jatetxeakOriginSignal()){
+      
+    }
+  }
+
 }
