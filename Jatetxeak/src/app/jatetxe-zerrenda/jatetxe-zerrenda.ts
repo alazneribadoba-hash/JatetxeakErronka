@@ -14,7 +14,7 @@ export class JatetxeZerrenda {
 
   service = inject(JatetxeakService)
 
-  
+  lurraldeak = this.lurraldeakLortu()
 
   // Jatetxeen kopurua 
   jatetxeKop = computed(() => this.jatetxeakOriginSignal().length);
@@ -41,11 +41,10 @@ export class JatetxeZerrenda {
 
   }
   
-  lurraldeakLortu(){
-    let lurraldeak= signal<string[]>([])
-    for(let jatetxe of this.jatetxeakOriginSignal()){
-      lurraldeak.update((patata) => ({...patata, this.patata.jatetxe.territory}))  // arregla esto hijo de la gran putaaaaaaaaaa
-    }
+  lurraldeakLortu(): string[]{
+    let lurraldeak= this.jatetxeakOriginSignal().map(item => item.territory) // jatetxeakOriginSignal-en objektu guztien territory atributua lurraldeak signalean sartzen dituen map
+    lurraldeak= [...new Set(lurraldeak)] // Lurralde errepikatuak kentzen dira new Set-rekin
+    return lurraldeak
   }
 
 }
