@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Jatetxea } from '../model/jatetxea';
 import { RouterLink, ActivatedRoute } from '@angular/router';
+import { JatetxeakService } from '../service/jatetxeak-service';
 
 @Component({
   imports: [RouterLink],
@@ -9,15 +10,44 @@ import { RouterLink, ActivatedRoute } from '@angular/router';
   templateUrl: './jatetxe-zerrenda.html',
 })
 export class JatetxeZerrenda {
-  jatetxeakOrigin= signal<Jatetxea[]>([]) // Jatetxeen signala hasieratu
+  jatetxeakOriginSignal = signal<Jatetxea[]>([]) // Jatetxeen signala hasieratu
 
-  // llamar al service
+  service = inject(JatetxeakService)
 
-  // conseguir el metodo guztiak del service
+  // Jatetxeen kopurua 
+  jatetxeKop = computed(() => this.jatetxeakOriginSignal().length);
 
-  // subscribe del metodo
+  informazioaLortu() {
+    this.service.guztiak().subscribe({
+      next: (erantzuna) => {
+        // Se ejecuta cuando la petición tiene éxito
+        this.jatetxeakOriginSignal.set(erantzuna)
+        console.log(this.jatetxeakOriginSignal)
+      },
+      error: (error) => {
+        // Se ejecuta si ocurre un error HTTP o de red
+        console.error('Error en la petición:', error);
+      },
+      complete: () => {
+        // Opcional: se ejecuta al finalizar el flujo (HttpClient completa automáticamente)
+        console.log('Petición finalizada');
+      }
+    });
 
-  idLortu(id: string){
+    
+  }
+
+    ngOnInit(): void {
+      this.informazioaLortu()
+  }
+
+
+
+
+
+
+
+  idLortu(id: string) {
 
   }
 }

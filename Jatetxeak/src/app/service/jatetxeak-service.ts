@@ -3,7 +3,9 @@ import { inject, Injectable, Service } from '@angular/core';
 import { Jatetxea } from '../model/jatetxea';
 
 
-@Injectable()
+@Injectable({
+  providedIn: 'root' 
+})
 export class JatetxeakService {
     private http = inject(HttpClient)
 
