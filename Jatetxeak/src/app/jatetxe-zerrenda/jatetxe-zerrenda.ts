@@ -40,16 +40,11 @@ export class JatetxeZerrenda {
     this.informazioaLortu()
 
   }
-
-  idLortu(id: string) {
-    this.service.bat(id)
-    
-  }
   
-  herriakLortu(){
-    let herriak= signal<string[]>([])
+  lurraldeakLortu(){
+    let lurraldeak= signal<string[]>([])
     for(let jatetxe of this.jatetxeakOriginSignal()){
-      
+      lurraldeak.update((patata) => ({...patata, this.patata.jatetxe.territory}))  // arregla esto hijo de la gran putaaaaaaaaaa
     }
   }
 
