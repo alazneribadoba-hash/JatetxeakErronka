@@ -14,8 +14,11 @@ export class JatetxeZerrenda {
 
   service = inject(JatetxeakService)
 
-  lurraldeak = this.lurraldeakLortu() // Lurralde guztien arraya errepikatu gabe
-
+  lurraldeak = computed(() => {
+    const lurraldeak = this.jatetxeakOriginSignal().map(item => item.territory.toLowerCase()); // jatetxeakOriginSignal-en objektu guztien territory atributua lurraldeak signalean sartzen dituen map
+    return [...new Set(lurraldeak)]; // Lurralde errepikatuak kentzen dira new Set-rekin
+  });
+   
   // Jatetxeen kopurua 
   jatetxeKop = computed(() => this.jatetxeakOriginSignal().length);
 
@@ -36,15 +39,9 @@ export class JatetxeZerrenda {
       }
     });
   }
+
   ngOnInit(): void {
     this.informazioaLortu()
 
   }
-  
-  lurraldeakLortu(): string[]{
-    let lurraldeak= this.jatetxeakOriginSignal().map(item => item.territory) // jatetxeakOriginSignal-en objektu guztien territory atributua lurraldeak signalean sartzen dituen map
-    lurraldeak= [...new Set(lurraldeak)] // Lurralde errepikatuak kentzen dira new Set-rekin
-    return lurraldeak
-  }
-
 }
