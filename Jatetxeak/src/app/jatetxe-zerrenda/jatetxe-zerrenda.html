@@ -7,22 +7,22 @@
 </select>
 
 <p>Jatetxe kopurua: {{jatetxeKop()}}</p>
-<table>
+<table class="table theme-info">
     <thead>
-        <tr>
-            <th>Izena</th>
-            <th>Herria</th>
-            <th>Lurraldea</th>
-            <th>Mota</th>
+        <tr class="theme-info">
+            <th class="theme-info">Izena</th>
+            <th class="theme-info">Herria</th>
+            <th class="theme-info">Lurraldea</th>
+            <th class="theme-info">Mota</th>
         </tr>
     </thead>
     @for (item of jatetxeakOriginSignal(); track item.id){
-        <tr>
-            <td>{{item.documentName}}</td>
-            <td>{{item.municipality}}</td>
-            <td>{{item.territory}}</td>
-            <td>{{item.restorationType}}</td>
-            <td><button [routerLink]="['/xehetasunak', item.id]">Xehetasunak</button></td>
+        <tr class="theme-info">
+            <td class="theme-info">{{item.documentName}}</td>
+            <td class="theme-info">{{item.municipality}}</td>
+            <td class="theme-info">{{item.territory}}</td>
+            <td class="theme-info">{{item.restorationType}}</td>
+            <td class="theme-info"><button [routerLink]="['/xehetasunak', item.id]">Xehetasunak</button></td>
         </tr>
     }
 </table>
