@@ -1,5 +1,5 @@
 <input type="text" placeholder="Adib.: getxo">
-<select>
+<select [ngModel]="aukeratutakoLurraldea()" (ngModelChange)="lurraldeaAldatu($event)">  <!-- ngModel balioak .ts-ra pasatzeko eta haiekin lan egiteko. Aldaketa bat ikusten duen momentuan aplikatzen du -->
     <option [value]="">Lurralde Guztiak</option>
     @for (lurralde of lurraldeak(); track lurralde){ <!-- Lurralde guztiak aukera bat bezala jartzen dira iragazkiak aplikatzeko -->
         <option [value]="lurralde">{{lurralde}}</option>  <!-- Bakoitzari bere lurraldearen izena aplikatzen zaio balio bezala -->
@@ -16,7 +16,7 @@
             <th class="theme-info">Mota</th>
         </tr>
     </thead>
-    @for (item of jatetxeakOriginSignal(); track item.id){
+    @for (item of jatetxeakFiltratuak(); track item.id){
         <tr class="theme-info">
             <td class="theme-info">{{item.documentName}}</td>
             <td class="theme-info">{{item.municipality}}</td>
