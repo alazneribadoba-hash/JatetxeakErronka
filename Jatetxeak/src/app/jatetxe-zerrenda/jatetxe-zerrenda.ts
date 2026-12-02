@@ -33,8 +33,6 @@ export class JatetxeZerrenda {
         console.log('Petición finalizada');
       }
     });
-
-    
   }
 
     ngOnInit(): void {
@@ -48,6 +46,6 @@ export class JatetxeZerrenda {
 
 
   idLortu(id: string) {
-
+    this.service.bat(id)
   }
 }
