@@ -1,29 +1,54 @@
 <input type="text" placeholder="Adib.: getxo">
-<select [ngModel]="aukeratutakoLurraldea()" (ngModelChange)="lurraldeaAldatu($event)">  <!-- ngModel balioak .ts-ra pasatzeko eta haiekin lan egiteko. Aldaketa bat ikusten duen momentuan aplikatzen du -->
+
+<select
+    [ngModel]="aukeratutakoLurraldea()"
+    (ngModelChange)="lurraldeaAldatu($event)">
+
     <option [ngValue]="''">Lurralde Guztiak</option>
-    @for (lurralde of lurraldeak(); track lurralde){ <!-- Lurralde guztiak aukera bat bezala jartzen dira iragazkiak aplikatzeko -->
-        <option [ngValue]="lurralde">{{lurralde}}</option>  <!-- Bakoitzari bere lurraldearen izena aplikatzen zaio balio bezala -->
+
+    @for (lurralde of lurraldeak(); track lurralde) {
+        <option [ngValue]="lurralde">{{lurralde}}</option>
     }
+
 </select>
 
 <p>Jatetxe kopurua: {{jatetxeKop()}}</p>
-<table class="table theme-info">
+
+<table>
     <thead>
-        <tr class="theme-info">
-            <th class="theme-info">Izena</th>
-            <th class="theme-info">Herria</th>
-            <th class="theme-info">Lurraldea</th>
-            <th class="theme-info">Mota</th>
+        <tr>
+            <th>Izena</th>
+            <th>Herria</th>
+            <th>Lurraldea</th>
+            <th>Mota</th>
+            <th>Xehetasunak</th>
         </tr>
     </thead>
-    @for (item of jatetxeakFiltratuak(); track item.id){
-        <tr class="theme-info">
-            <td class="theme-info">{{item.documentName}}</td>
-            <td class="theme-info">{{item.municipality}}</td>
-            <td class="theme-info">{{item.territory}}</td>
-            <td class="theme-info">{{item.restorationType}}</td>
-            <td class="theme-info"><button [routerLink]="['/xehetasunak', item.id]">Xehetasunak</button></td>
-            <!--Id-a lortzeko routing bidez gero xehetasun osagaian erabiltzeko-->
-        </tr>
-    }
+
+    <tbody>
+        @for (item of jatetxeakFiltratuak() | paginate: {
+            itemsPerPage: elementuKop,
+            currentPage: orriZenbakia()
+        }; track item.id) {
+
+            <tr>
+                <td>{{item.documentName}}</td>
+                <td>{{item.municipality}}</td>
+                <td>{{item.territory}}</td>
+                <td>{{item.restorationType}}</td>
+                <td>
+                    <button [routerLink]="['/xehetasunak', item.id]">
+                        Xehetasunak
+                    </button>
+                </td>
+            </tr>
+
+        }
+    </tbody>
 </table>
+
+<pagination-controls
+    (pageChange)="orriZenbakia.set($event)"
+    previousLabel="Aurrekoa"
+    nextLabel="Hurrengoa">
+</pagination-controls>

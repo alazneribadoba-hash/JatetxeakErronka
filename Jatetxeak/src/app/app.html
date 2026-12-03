@@ -1,11 +1,24 @@
-<main>
-    <header>
-        <a [routerLink]="['/']">Euskadiko Jatetxeak</a>
-    </header>
-    <section>     
-        <!-- Cambia el contenido del section dependiendo del link -->
-        <router-outlet></router-outlet>
-    </section>
+<main class="min-vh-100" style="background-color: #f0f7ff;">
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark shadow"
+         style="background-color: #1565c0;">
 
+      <div class="container">
 
+        <a class="navbar-brand fw-bold" [routerLink]="['/']">
+          <i class="bi bi-shop me-2"></i>
+          Euskadiko Jatetxeak
+        </a>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <section class="container py-4">
+
+    <router-outlet></router-outlet>
+
+  </section>
 </main>

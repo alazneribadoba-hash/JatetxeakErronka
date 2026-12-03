@@ -3,9 +3,10 @@ import { Jatetxea } from '../model/jatetxea';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { JatetxeakService } from '../service/jatetxeak-service';
 import { FormsModule } from '@angular/forms';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @Component({
-  imports: [RouterLink, FormsModule],
+  imports: [RouterLink, FormsModule,NgxPaginationModule ],
   selector: 'app-jatetxe-zerrenda',
   styleUrl: './jatetxe-zerrenda.css',
   templateUrl: './jatetxe-zerrenda.html',
@@ -40,6 +41,10 @@ export class JatetxeZerrenda {
 
   // Jatetxeen kopurua 
   jatetxeKop = computed(() => this.jatetxeakFiltratuak().length);
+
+  //Orriak aldatzeko
+  orriZenbakia = signal(1);
+  elementuKop = 10;
 
   informazioaLortu() {
     this.service.guztiak().subscribe({
