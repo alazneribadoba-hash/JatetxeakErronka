@@ -1,3 +1,83 @@
- @if (jatetxea(); as jatetxea){
-    <h1>{{jatetxea.documentName}}</h1>
- }
+<div class="container my-5">
+   @if (jatetxea(); as jatetxea) {
+   <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-8">
+
+         <!-- Txartel nagusia -->
+         <div class="card shadow-sm border-0 rounded-4 overflow-hidden">
+
+            <!-- Goiburua -->
+            <div class="card-header bg-dark text-white p-4">
+               <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <h1 class="h3 mb-0 fw-bold">{{ jatetxea.documentName }}</h1>
+                  <span class="badge bg-primary fs-6 rounded-pill px-3 py-2">
+                     {{ jatetxea.municipality }}
+                  </span>
+               </div>º  
+            </div>
+
+            <!-- Gorputza (Zutabeetan banatuta) -->
+            <div class="card-body p-4">
+               <div class="row g-4">
+
+                  <!-- Ezkerreko zutabea: Deskribapena -->
+                  <div class="col-12 col-md-7">
+                     <h2 class="h6 text-uppercase text-muted fw-bold mb-2">Jatetxeari buruz</h2>
+                     <p class="card-text text-secondary mb-0" style="line-height: 1.6;">
+                        {{ jatetxea.documentDescription }}
+                     </p>
+                  </div>
+
+                  <!-- Eskuineko zutabea: Harremanetarako datuak -->
+                  <div class="col-12 col-md-5 border-start-md">
+                     <div class="bg-light p-3 rounded-3 h-100">
+                        <h2 class="h6 text-uppercase text-muted fw-bold mb-3">Kontaktua</h2>
+
+                        <ul class="list-unstyled mb-0">
+                           <li class="mb-3">
+                              <small class="text-muted d-block">Helbidea</small>
+                              <span class="fw-medium text-dark">{{ jatetxea.address }}</span>
+                           </li>
+                           <li class="mb-3">
+                              <small class="text-muted d-block">Udalerria</small>
+                              <span class="fw-medium text-dark">{{ jatetxea.municipality }}</span>
+                           </li>
+                           <li>
+                              <small class="text-muted d-block">Telefonoa</small>
+                              <a [href]="'tel:' + jatetxea.phone" class="fw-bold text-decoration-none text-primary">
+                                 {{ jatetxea.phone }}
+                              </a>
+                           </li>
+                        </ul>
+                     </div>
+                  </div>
+
+               </div>
+            </div>
+
+            <!-- Oina (Ekintza botoiak) -->
+            <div class="card-footer bg-white border-top p-3 px-4 d-flex justify-content-end gap-2">
+
+               <button type="button" class="btn btn-outline-primary" (click)="irekiMaps()">
+                  Maps
+               </button>
+
+               @if (jatetxea.web) {
+               <button type="button" class="btn btn-dark" (click)="irekiWeba()">
+                  Webgunea
+               </button>
+               }
+
+            </div>
+
+         </div>
+
+      </div>
+   </div>
+   } @else {
+   <!-- Kargatzen ari den bitartean edo daturik ez badago erakusteko mezua -->
+   <div class="alert alert-info text-center my-4" role="alert">
+      Jatetxearen datuak kargatzen edo ez dira aurkitu...
+   </div>
+   }
+</div>

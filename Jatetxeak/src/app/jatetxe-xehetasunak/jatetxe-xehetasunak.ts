@@ -19,22 +19,20 @@ export class JatetxeXehetasunak {
 
   jatetxea = signal<Jatetxea | undefined>(undefined)
 
-  
+
   ///////////////////// METODOAK  /////////////////////
   jatetxeaLortu() {
     if (this.id) {
       this.service.bat(this.id).subscribe({
         next: (erantzuna) => {
-          // Se ejecuta cuando la petición tiene éxito
           this.jatetxea.set(erantzuna)
         },
         error: (error) => {
-          // Se ejecuta si ocurre un error HTTP o de red
-          console.error('Error en la petición:', error);
+         
+          console.error('Errorea petizioan:', error);
         },
         complete: () => {
-          // Opcional: se ejecuta al finalizar el flujo (HttpClient completa automáticamente)
-          console.log('Petición finalizada');
+          console.log('Petizioa amaituta');
         }
       });
     }
@@ -42,6 +40,25 @@ export class JatetxeXehetasunak {
 
   ngOnInit(): void {
     this.jatetxeaLortu()
+  }
+
+  irekiWeba() {
+    const web = this.jatetxea()?.web;
+    if (web) {
+      window.open(web, '_blank', 'noopener'); 
+      // _blank = Nabigatzaileari esaten dio lehioa berria irekitzeko
+      // noopener = Fitxa berria guztiz isolatuta irekitzen da, eta ezin du zure aplikazioan ezer ukitu edo aldatu.
+
+    }
+  }
+
+  irekiMaps() {
+    const jatetxea = this.jatetxea();
+    if (!jatetxea) return;
+
+    const helbidea = `${jatetxea.address}, ${jatetxea.municipality}`;
+    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(helbidea)}`, '_blank');
+    //encodeURIComponent =  Testu bat interneteko helbide (URL) batean sartzeko prestatzen eta garbitzen duena.
   }
 
 }
