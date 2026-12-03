@@ -26,6 +26,8 @@
     </thead>
 
     <tbody>
+        <!--  Paginate pipe bat da. itemsPerPage: Zenbat elementu ikusiko dira orrialde bakoitzeko-
+          currentPage: Zer orrialde erakutsi nahi dugu.-->
         @for (item of jatetxeakFiltratuak() | paginate: {
             itemsPerPage: elementuKop,
             currentPage: orriZenbakia()
@@ -47,8 +49,9 @@
     </tbody>
 </table>
 
+<!-- Orri aldaketa automatikoki egiten du.-->
 <pagination-controls
-    (pageChange)="orriZenbakia.set($event)"
+    (pageChange)="orriZenbakia.set($event)" // Orri zenbaki hartzen du signalari pasatzeko
     previousLabel="Aurrekoa"
     nextLabel="Hurrengoa">
 </pagination-controls>
