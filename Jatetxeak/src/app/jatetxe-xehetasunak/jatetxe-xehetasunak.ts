@@ -56,9 +56,7 @@ export class JatetxeXehetasunak {
     const jatetxea = this.jatetxea();
     if (!jatetxea) return;
 
-    const helbidea = `${jatetxea.address}, ${jatetxea.municipality}`;
-    window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(helbidea)}`, '_blank');
-    //encodeURIComponent =  Testu bat interneteko helbide (URL) batean sartzeko prestatzen eta garbitzen duena.
+    window.open(`https://www.google.com/maps/search/?api=1&query=${jatetxea.latwgs84},${jatetxea. lonwgs84}`, '_blank');
   }
 
 }
