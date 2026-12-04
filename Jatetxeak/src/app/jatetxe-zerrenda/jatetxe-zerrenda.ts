@@ -16,27 +16,53 @@ export class JatetxeZerrenda {
 
   service = inject(JatetxeakService)
 
- lurraldeak = computed(() => {
-  const lurraldeak = this.jatetxeakOriginSignal().map(item => item.territory.toLowerCase().trim()).filter(lurralde => lurralde !== '');
-  return [...new Set(lurraldeak)];
-});
+  lurraldeak = computed(() => {   // Lurraldeen zerrenda
+    const lurraldeak = this.jatetxeakOriginSignal().map(item => item.territory.toLowerCase().trim()).filter(lurralde => lurralde !== '');
+    return [...new Set(lurraldeak)];
+  });
 
-  aukeratutakoLurraldea = signal<string>('');
+  herriak = computed(() => {
+    if (this.aukeratutakoLurraldea() === ''){   // Aukeratutako lurraldearen herrien zerrenda (Lurralderik aukeratuta ez badago, herri guztiak)
+      const herriak = this.jatetxeakOriginSignal().map(item => item.municipality.toLowerCase().trim()).filter(herria => herria !== '');
+      return [...new Set(herriak)];
+    }
+    const herriak = this.jatetxeakOriginSignal().filter(herria => herria.territory.toLowerCase() === this.aukeratutakoLurraldea()).map(item => item.municipality.toLowerCase().trim()).filter(herria => herria !== '');
+    return [...new Set(herriak)];
+  });
 
-  jatetxeakFiltratuak = computed(() => {
-    const lurraldea = this.aukeratutakoLurraldea();
+  herriKop = computed(() => this.herriak().length);   // Behin lurraldearen filtroa aplikatuta agertzen den herri kopurua
 
-    if (lurraldea === "") {
+  aukeratutakoLurraldea = signal<string>('');   // Lurraldearen oraingo filtroa
+  aukeratutakoHerria = signal<string>('')       // Herriaren oraingo filtroa
+  
+  jatetxeakFiltratuak = computed(() => {      // Filtroak aplikatzeko metodoa
+    const lurraldea = this.aukeratutakoLurraldea();   // Lurraldearen oraingo filtroa
+    const herria = this.aukeratutakoHerria();         // Herriaren oraingo filtroa
+
+    if (lurraldea === "" && herria === "") {  // Filtrorik ez signal osoa
       return this.jatetxeakOriginSignal();
-    } else {
+    } else if (herria === ""){    // Lurraldea bakarrik filtratuta dago
       return this.jatetxeakOriginSignal().filter(
         item => item.territory.toLowerCase() === lurraldea.toLowerCase()
+      );
+    } else if (lurraldea === ""){     // Herria bakarrik filtratuta dago
+      return this.jatetxeakOriginSignal().filter(
+        item => item.municipality.toLowerCase().includes(herria.toLowerCase())
+      );
+    } else{     // Bai lurraldean bai herrian filtroak daude aplikatuta
+      return this.jatetxeakOriginSignal().filter(
+        item => item.territory.toLowerCase() === lurraldea.toLowerCase() && item.municipality.toLowerCase().includes(herria.toLowerCase())
       );
     }
   });
 
   lurraldeaAldatu(p: string) {
     this.aukeratutakoLurraldea.set(p);  // Lurraldea HTML-tik aldatzeko metodoa
+  }
+
+  herriaAldatu(p: string) {
+    
+    this.aukeratutakoHerria.set(p);  // Lurraldea HTML-tik aldatzeko metodoa
   }
 
   // Jatetxeen kopurua 

@@ -1,15 +1,25 @@
-<input type="text" placeholder="Adib.: getxo">
+<input #herriaInput type="text" placeholder="Adib.: getxo">
+<button (click)="herriaAldatu(herriaInput.value.toLowerCase())">Bilatu</button>
 
-<select
+<select                 
     [ngModel]="aukeratutakoLurraldea()"
-    (ngModelChange)="lurraldeaAldatu($event)">
+    (ngModelChange)="lurraldeaAldatu($event)">     <!--  Lurralde guztien desplegablea -->
 
     <option [ngValue]="''">Lurralde Guztiak</option>
 
     @for (lurralde of lurraldeak(); track lurralde) {
         <option [ngValue]="lurralde">{{lurralde}}</option>
     }
+</select>
+<select
+    [ngModel]="aukeratutakoHerria()"
+    (ngModelChange)="herriaAldatu($event)">         <!--  Herri guztien desplegablea -->
 
+    <option [ngValue]="''">Herri Guztiak ({{herriKop()}})</option>
+
+    @for (herria of herriak(); track herria) {
+        <option [ngValue]="herria">{{herria}}</option>
+    }
 </select>
 
 <p>Jatetxe kopurua: {{jatetxeKop()}}</p>
